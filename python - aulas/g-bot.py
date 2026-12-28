@@ -19,14 +19,22 @@ def start (message):
 
 def tentativa1 (message):
 
+    if message.text == '/start':
+        start (message)
+        return
+
     bot.send_message (message.chat.id, 'Muito bem. Vamos lá!')
 
-    p1 = randint (1, 100)
+    p1 = randint(1, 100)
 
     msg = bot.send_message (message.chat.id, (emoji.emojize ('Qual número eu tô pensando entre 0 e 100? :thinking:', language = 'alias')))
     bot.register_next_step_handler (msg, finalizando, p1)
 
 def finalizando (message, p1):
+
+    if message.text == '/start':
+        start (message)
+        return
 
     bot.send_message(message.chat.id, 'PROCESSANDO...')
     sleep(3)
@@ -37,9 +45,9 @@ def finalizando (message, p1):
         if a1 == p1:
             bot.send_message (message.chat.id, (emoji.emojize ('ACERTOU! :tada::tada::tada:', language = 'alias')))
         else:
-            msg = bot.send_message (message.chat.id, (emoji.emojize (f'RESPOSTA ERRADA! :cross_mark: Eu escolhi {p1} e não {a1}. Ganhei :)', language = 'alias')))
-            bot.register_next_step_handler (msg, finalizando, p1)
-            return
+            p2 = randint(1, 100)
+            msg = bot.send_message (message.chat.id, (emoji.emojize (f'RESPOSTA ERRADA! :cross_mark: \n\nEu escolhi {p1} e não {a1}. \n\nGanhei :)', language = 'alias')))
+            bot.register_next_step_handler (msg, finalizando,  p2)
 
     except ValueError:
         msg = bot.send_message(message.chat.id, 'Resposta inválida.\n\nDigite apenas números!')
